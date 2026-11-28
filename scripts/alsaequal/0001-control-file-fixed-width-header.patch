@@ -1,0 +1,43 @@
+Make the control file header the same in 32- and 64-bit builds.
+
+The header fields were unsigned long: 4 bytes on armhf, 8 on arm64, so a
+32-bit program rejects the control file of a 64-bit one ("wrong length")
+and its default sound device does not play. uint64_t is what the arm64
+Debian build already writes; with it both read the same file.
+
+--- a/ladspa_utils.h
++++ b/ladspa_utils.h
+@@ -37,6 +37,7 @@
+ 
+ 
+ /* MMAP to a controls file */
++#include <stdint.h>
+ #define LADSPA_CNTRL_INPUT	0
+ #define LADSPA_CNTRL_OUTPUT	1
+ typedef struct LADSPA_Control_Data_ {
+@@ -46,10 +47,10 @@
+ 	int type;
+ } LADSPA_Control_Data;
+ typedef struct LADSPA_Control_ {
+-	unsigned long length;
+-	unsigned long id;
+-	unsigned long channels;
+-	unsigned long num_controls;
++	uint64_t length;
++	uint64_t id;
++	uint64_t channels;
++	uint64_t num_controls;
+ 	int input_index;
+ 	int output_index;
+ 	LADSPA_Control_Data control[];
+--- a/ladspa_utils.c
++++ b/ladspa_utils.c
+@@ -404,7 +404,7 @@
+ 
+ 	if(ptr->id != psDescriptor->UniqueID) {
+ 		fprintf(stderr, "%s is not a control file for ladspa id %ld.\n",
+-				filename, ptr->id);
++				filename, (long)ptr->id);
+ 		LADSPAcontrolUnMMAP(ptr);
+ 		free(filename);
+ 		return NULL;

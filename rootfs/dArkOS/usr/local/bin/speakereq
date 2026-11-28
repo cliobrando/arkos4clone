@@ -41,7 +41,15 @@ RUN_DIR = "/run/speakereq"  # tmpfs; etc/tmpfiles.d/speakereq.conf
 CONTROLS = RUN_DIR + "/speakereq%d.bin"  # alsaequal control files
 ALSA_CONF = "/etc/alsa/conf.d/60-speakereq.conf"
 CAPS = "/usr/lib/ladspa/caps.so"
-EQUAL = "/usr/lib/aarch64-linux-gnu/alsa-lib/libasound_module_pcm_equal.so"
+# The default device must open in 32-bit programs too (retroarch32 and its
+# cores): the plugin for both, and CAPS by a name each loader finds in its
+# own library directory (the caps package cannot be installed for both).
+CAPS_LIB = "libspeakereq-caps.so"
+NEED = [CAPS,
+        "/usr/lib/aarch64-linux-gnu/alsa-lib/libasound_module_pcm_equal.so",
+        "/usr/lib/arm-linux-gnueabihf/alsa-lib/libasound_module_pcm_equal.so",
+        "/usr/lib/aarch64-linux-gnu/" + CAPS_LIB,
+        "/usr/lib/arm-linux-gnueabihf/" + CAPS_LIB]
 
 FS = 44100.0
 BANDS = [31, 63, 125, 250, 500, 1000, 2000, 4000, 8000, 16000]
@@ -63,10 +71,11 @@ PRESETS = {
 
 ALSA_TEXT = """# Written by /usr/local/bin/speakereq (ES: Sound settings > Equalizer).
 # Games use the system default: send it through the equalizer.
-pcm.speakereq1 { type equal module "EqFA4p" channels 2 controls "%s" slave.pcm "speakereq2" }
-pcm.speakereq2 { type equal module "EqFA4p" channels 2 controls "%s" slave.pcm "speakereq3" }
+pcm.speakereq1 { type equal library "%s" module "EqFA4p" channels 2 controls "%s" slave.pcm "speakereq2" }
+pcm.speakereq2 { type equal library "%s" module "EqFA4p" channels 2 controls "%s" slave.pcm "speakereq3" }
 pcm.speakereq3 {
 	type equal
+	library "%s"
 	module "EqFA4p"
 	channels 2
 	controls "%s"
@@ -77,7 +86,7 @@ pcm.!default {
 	type plug
 	slave.pcm "speakereq1"
 }
-""" % tuple(CONTROLS % (i + 1) for i in range(STAGES))
+""" % sum(((CAPS_LIB, CONTROLS % (i + 1)) for i in range(STAGES)), ())
 
 
 # ---- the filter: caps dsp/v4f_IIR2.h MREqv4 (Mitra-Regalia peaking EQ)
@@ -274,7 +283,7 @@ def main(argv):
     else:
         print(__doc__.strip(), file=sys.stderr)
         return 2
-    for need in (CAPS, EQUAL):
+    for need in NEED:
         if not os.path.exists(need):
             print("speakereq: missing " + need, file=sys.stderr)
             return 1
