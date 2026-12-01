@@ -27,6 +27,11 @@
 # Symphony 45.5 -> 42.7 million CPU cycles per frame (-6 %); frames 600 and
 # 3000 identical in the attract mode of bublbob2, cleopatr, elvactr, gblchmp,
 # gunlock, landmakr, lightbr, pbobble3, spacedx and spcinv95.
+# patches/0008 (Taito F3 sprites and lines on several cores), attract mode,
+# uncapped, threaded video: Bubble Symphony 40.0 -> 68.8, Elevator Action
+# Returns 43.4 -> 60.7, Light Bringer 45.8 -> 59.2, Puzzle Bobble 3 46.6 ->
+# 59.4, Gunlock 41.9 -> 54.8, Cleopatra Fortune 41.2 -> 52.1; frames 600 and
+# 3000 identical in the same ten games.
 # patches/0005 (Sega System 32 mixer), attract mode, uncapped: Spider-Man 39.3
 # -> 41.8, Golden Axe 2 36.3 -> 36.3, Rad Mobile 32.4 -> 33.4; frames 600 and
 # 3000 identical.
