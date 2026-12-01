@@ -23,7 +23,10 @@
 # 600 and 3000 identical.
 # patches/0004 (Taito F3 video), attract mode, uncapped: Light Bringer 36.5 ->
 # 44.1, Elevator Action Returns 38.7 -> 43.6, Bubble Symphony 31.4 -> 37.6;
-# frames 600 and 3000 identical.
+# frames 600 and 3000 identical. patches/0007 (Taito F3 line mixer): Bubble
+# Symphony 45.5 -> 42.7 million CPU cycles per frame (-6 %); frames 600 and
+# 3000 identical in the attract mode of bublbob2, cleopatr, elvactr, gblchmp,
+# gunlock, landmakr, lightbr, pbobble3, spacedx and spcinv95.
 # patches/0005 (Sega System 32 mixer), attract mode, uncapped: Spider-Man 39.3
 # -> 41.8, Golden Axe 2 36.3 -> 36.3, Rad Mobile 32.4 -> 33.4; frames 600 and
 # 3000 identical.
