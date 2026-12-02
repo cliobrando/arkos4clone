@@ -38,6 +38,9 @@
 # and 3000 identical. With its optional one-frame video pipeline
 # (FBNEO_S32_PIPELINE=1) Spider-Man 57.8 -> 71.2, 60 fps in play; the same
 # pictures one frame later.
+# patches/0010 lowers the CPS3 sound mix to half gain: at full gain the 16
+# voices clipped (3rd Strike: 17 hard-clipped runs in 51 s, chirps on the
+# speaker); now peaks at -3.9 dBFS, no clipping.
 # patches/0005 (Sega System 32 mixer), attract mode, uncapped: Spider-Man 39.3
 # -> 41.8, Golden Axe 2 36.3 -> 36.3, Rad Mobile 32.4 -> 33.4; frames 600 and
 # 3000 identical.

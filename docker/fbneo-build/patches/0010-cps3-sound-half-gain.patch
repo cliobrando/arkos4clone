@@ -1,0 +1,23 @@
+cps3: mix the sound at half gain so the voices do not clip
+
+The CPS3 sound mixes its 16 voices at full gain and clips the sum to 16
+bits; with music and effects together it hits full scale often (Street
+Fighter III 3rd Strike, attract mode: peaks at 0 dBFS, 17 hard-clipped
+runs in 51 s, heard as chirps on the speaker). At half gain the peaks
+stay at -3.9 dBFS with no clipping, and the games are still louder than
+most others (RMS -22 dBFS against -26 to -40).
+
+--- a/src/burn/drv/cps3/cps3run.cpp
++++ b/src/burn/drv/cps3/cps3run.cpp
+@@ -1340,8 +1340,9 @@
+ 	BurnDrvGetVisibleSize(&cps3_gfx_width, &cps3_gfx_height);	
+ 	RamScreen	+= (512 * 2) * 16 + 16; // safe draw	
+ 	cps3SndInit(RomUser);
+-	cps3SndSetRoute(BURN_SND_CPS3SND_ROUTE_1, 1.00, BURN_SND_ROUTE_LEFT);
+-	cps3SndSetRoute(BURN_SND_CPS3SND_ROUTE_2, 1.00, BURN_SND_ROUTE_RIGHT);
++	// half gain: the 16 voices summed at full gain clip often (3rd Strike: peaks at full scale)
++	cps3SndSetRoute(BURN_SND_CPS3SND_ROUTE_1, 0.50, BURN_SND_ROUTE_LEFT);
++	cps3SndSetRoute(BURN_SND_CPS3SND_ROUTE_2, 0.50, BURN_SND_ROUTE_RIGHT);
+ 	
+ 	pBurnDrvPalette = (UINT32*)Cps3CurPal;
+ 		
