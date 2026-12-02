@@ -13,6 +13,17 @@ on:
         required: false
         type: boolean
         default: false
+      darkos_rootfs:
+        description: 'dArkOS4Clone 镜像 p2 文件系统 (f2fs 仅 R36 Ultra 7.3 内核) / root file system (f2fs: R36 Ultra with the 7.3 kernel only)'
+        required: false
+        type: choice
+        options: [ext4, f2fs]
+        default: ext4
+      darkos_upgrade:
+        description: '升级 dArkOS4Clone 镜像的 Debian 包 (含均衡器等额外包) / upgrade the Debian packages (also installs the extra packages, e.g. the equalizer)'
+        required: false
+        type: boolean
+        default: false
       arkos_ota:
         description: '构建 ArkOS4Clone 升级包 (update-arkos.tar)'
         required: false
@@ -196,6 +207,14 @@ jobs:
             f2fs-tools \
             p7zip-full
 
+      - name: qemu for the Debian upgrade
+        if: inputs.darkos_upgrade
+        run: |
+          # upgrade_rootfs.sh runs apt in an aarch64 chroot; the image also has armhf
+          # packages. Ubuntu's qemu-user-static registers both with the F flag.
+          sudo apt-get install -y qemu-user-static binfmt-support
+          ls /proc/sys/fs/binfmt_misc/ | grep -E 'qemu-(aarch64|arm)$'
+
       - name: Download & extract source image
         env:
           # unauthenticated API calls from shared runners hit the 60/h limit (HTTP 403)
@@ -253,6 +272,9 @@ jobs:
           chmod +x build_image.sh scripts/repart_image.sh scripts/convert_rootfs.sh scripts/mount_arkos.sh scripts/clone_support.sh scripts/build_dtb_selector.sh uboot/flash_uboot.sh
           mkdir -p mnt
           sudo -E ./build_image.sh $(ls *.img) . --ci
+        env:
+          ARKOS_ROOTFS: ${{ inputs.darkos_rootfs }}
+          ARKOS_UPGRADE_DEBIAN: ${{ inputs.darkos_upgrade && '1' || '0' }}
 
       - name: Upload to release
         env:
