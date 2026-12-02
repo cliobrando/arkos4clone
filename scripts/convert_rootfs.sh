@@ -129,7 +129,10 @@ rm -rf "$STAGE"
 
 # Root line: ext4, noatime (reads never cause metadata writes), fsck pass 1. F2FS: discard, as
 # F2FS forgets space freed while it is off (the trims are throttled for the SD card by
-# /etc/tmpfiles.d/f2fs-discard.conf), and pass 0: the initramfs checks the root with fsck.f2fs.
+# /etc/tmpfiles.d/f2fs-discard.conf), background_gc=off, and pass 0: the initramfs checks the root
+# with fsck.f2fs. With the background cleaner on, the R36 Ultra's card took 6-8 s to finish a
+# checkpoint 4-5 times every 10 minutes (the cleaner's data moves were still in flight); off: none.
+# F2FS then cleans only when it runs out of free segments.
 # Any other btrfs line (e.g. a subvolume mounted on /home) has no ext4 equivalent: fail loudly.
 fix_fstab() {
   local f="$1"
@@ -140,7 +143,7 @@ fix_fstab() {
     exit 1
   fi
   local opts="defaults,noatime,commit=30" pass=1
-  [[ "$TARGET" == f2fs ]] && { opts="defaults,noatime,discard"; pass=0; }
+  [[ "$TARGET" == f2fs ]] && { opts="defaults,noatime,discard,background_gc=off"; pass=0; }
   awk -v fs="$TARGET" -v opts="$opts" -v pass="$pass" \
     'BEGIN {OFS="\t"} $1 !~ /^#/ && $2 == "/" {$3 = fs; $4 = opts; $5 = ($5 == "" ? 0 : $5); $6 = pass} {print}' \
     "$f" > "$f.new"
