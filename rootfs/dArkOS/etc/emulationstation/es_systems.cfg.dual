@@ -217,9 +217,9 @@
 		<emulators>
 			<emulator name="retroarch">
 				<cores>
+					<core>fbneo_a35</core>
 					<core>fbneo_plus</core>
 					<core>fbneo</core>
-					<core>fbneo_a35</core>
 					<core>km_fbneo_xtreme_amped</core>
 					<core>fbalpha2012</core>
 					<core>mame2003_plus</core>
@@ -275,8 +275,8 @@
 		<emulators>
 			<emulator name="retroarch">
 				<cores>
-					<core>fbneo</core>
 					<core>fbneo_a35</core>
+					<core>fbneo</core>
 					<core>km_fbneo_xtreme_amped</core>
 					<core>fbalpha2012</core>
 					<core>mame2003_plus</core>
@@ -304,8 +304,8 @@
 		<emulators>
 			<emulator name="retroarch">
 				<cores>
-					<core>fbneo</core>
 					<core>fbneo_a35</core>
+					<core>fbneo</core>
 					<core>km_fbneo_xtreme_amped</core>
 					<core>fbalpha2012</core>
 					<core>mame2003_plus</core>
@@ -333,8 +333,8 @@
 		<emulators>
 			<emulator name="retroarch">
 				<cores>
-					<core>fbneo</core>
 					<core>fbneo_a35</core>
+					<core>fbneo</core>
 					<core>km_fbneo_xtreme_amped</core>
 					<core>fbalpha2012</core>
 					<core>mame2003_plus</core>
@@ -1037,9 +1037,9 @@
 		<emulators>
 			<emulator name="retroarch">
 				<cores>
+					<core>fbneo_a35</core>
 					<core>fbneo_plus</core>
 					<core>fbneo</core>
-					<core>fbneo_a35</core>
 				</cores>
 			</emulator>
 			<emulator name="retroarch32">
@@ -1883,8 +1883,8 @@
 		<emulators>
 			<emulator name="retroarch">
 				<cores>
-					<core>fbneo</core>
 					<core>fbneo_a35</core>
+					<core>fbneo</core>
 					<core>km_fbneo_xtreme_amped</core>
 					<core>fbalpha2012</core>
 					<core>mame2003_plus</core>
@@ -1907,9 +1907,9 @@
 		<emulators>
 			<emulator name="retroarch">
 				<cores>
+					<core>fbneo_a35</core>
 					<core>neocd</core>
 					<core>fbneo</core>
-					<core>fbneo_a35</core>
 					<core>km_fbneo_xtreme_amped</core>
 				</cores>
 			</emulator>
@@ -3060,9 +3060,9 @@
 		<emulators>
 			<emulator name="retroarch">
 				<cores>
+					<core>fbneo_a35</core>
 					<core>fbneo_plus</core>
 					<core>fbneo</core>
-					<core>fbneo_a35</core>
 					<core>km_fbneo_xtreme_amped</core>
 					<core>fbalpha2012</core>
 					<core>mame2003_plus</core>
@@ -3118,8 +3118,8 @@
 		<emulators>
 			<emulator name="retroarch">
 				<cores>
-					<core>fbneo</core>
 					<core>fbneo_a35</core>
+					<core>fbneo</core>
 					<core>km_fbneo_xtreme_amped</core>
 					<core>fbalpha2012</core>
 					<core>mame2003_plus</core>
@@ -3147,8 +3147,8 @@
 		<emulators>
 			<emulator name="retroarch">
 				<cores>
-					<core>fbneo</core>
 					<core>fbneo_a35</core>
+					<core>fbneo</core>
 					<core>km_fbneo_xtreme_amped</core>
 					<core>fbalpha2012</core>
 					<core>mame2003_plus</core>
@@ -3176,8 +3176,8 @@
 		<emulators>
 			<emulator name="retroarch">
 				<cores>
-					<core>fbneo</core>
 					<core>fbneo_a35</core>
+					<core>fbneo</core>
 					<core>km_fbneo_xtreme_amped</core>
 					<core>fbalpha2012</core>
 					<core>mame2003_plus</core>
@@ -3880,9 +3880,9 @@
 		<emulators>
 			<emulator name="retroarch">
 				<cores>
+					<core>fbneo_a35</core>
 					<core>fbneo_plus</core>
 					<core>fbneo</core>
-					<core>fbneo_a35</core>
 				</cores>
 			</emulator>
 			<emulator name="retroarch32">
@@ -4726,8 +4726,8 @@
 		<emulators>
 			<emulator name="retroarch">
 				<cores>
-					<core>fbneo</core>
 					<core>fbneo_a35</core>
+					<core>fbneo</core>
 					<core>km_fbneo_xtreme_amped</core>
 					<core>fbalpha2012</core>
 					<core>mame2003_plus</core>
@@ -4750,9 +4750,9 @@
 		<emulators>
 			<emulator name="retroarch">
 				<cores>
+					<core>fbneo_a35</core>
 					<core>neocd</core>
 					<core>fbneo</core>
-					<core>fbneo_a35</core>
 					<core>km_fbneo_xtreme_amped</core>
 				</cores>
 			</emulator>
