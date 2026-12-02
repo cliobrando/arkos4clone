@@ -9,3 +9,4 @@ done
 # SD writes (they stall reads on these cards); a hard power-off can lose up
 # to 15 s of writes.
 echo 1500 > /proc/sys/vm/dirty_writeback_centisecs
+sync   # write out what was held before NetworkManager starts (its first fsync would wait behind it)
