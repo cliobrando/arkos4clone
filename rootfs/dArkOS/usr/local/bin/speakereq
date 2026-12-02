@@ -62,11 +62,14 @@ CHANNELS = 2
 STAGES = 3         # EqFA4p plugins, four bands each
 
 PRESETS = {
-    # The built-in speaker is a small driver: it cannot play the lowest
-    # bands, which only make it distort at high volume, and the low mids
-    # sound boxy. Cutting them leaves headroom; a little presence makes
-    # voices and effects clearer.
-    "speaker": [-12, -12, -8, -4, -1, 0, 1, 2, 1, 0],
+    # The speaker is a small driver (the original one, or the common
+    # replacement, a Samsung A-series bottom speaker module): it cannot play
+    # the lowest bands, which only make it distort at high volume, so they
+    # are cut, which also leaves headroom. The low mids are cut less than
+    # before, since the module's small box reaches a little lower; a little
+    # presence keeps voices clear, and 4-8 kHz are lowered because these
+    # speakers sound sharp there (set by ear, not measured).
+    "speaker": [-12, -12, -8, -3, 0, 0, 1, -4, -4, 0],
 }
 
 ALSA_TEXT = """# Written by /usr/local/bin/speakereq (ES: Sound settings > Equalizer).
