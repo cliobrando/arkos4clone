@@ -86,6 +86,12 @@ sync_rootfs() {
   # rsync applies the source folder's owner to home/ itself
   fatal sudo chown 0:0 "$MOUNT_DIR/root/home"
   fatal sudo chmod 755 "$MOUNT_DIR/root/home"
+  # The dArkOS base no longer ships ~/.local/share, and some ports only create their own
+  # folder in it (Yamagi Quake II: "Couldn't create dir /home/ark/.local/share/YamagiQ2/")
+  if [[ -d "$MOUNT_DIR/root/home/ark" ]]; then
+    fatal sudo mkdir -p "$MOUNT_DIR/root/home/ark/.local/share"
+    fatal sudo chown "$2" "$MOUNT_DIR/root/home/ark/.local" "$MOUNT_DIR/root/home/ark/.local/share"
+  fi
 }
 
 fix_system_permissions() {
